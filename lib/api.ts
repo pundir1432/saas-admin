@@ -32,9 +32,16 @@ import type {
   UpsertPlanPayload,
 } from "@/types/platform";
 
-export function getApiBaseUrl(): string {
+export function getBackendApiUrl(): string {
   const raw = (process.env.NEXT_PUBLIC_API_URL || DEFAULT_API_URL).trim().replace(/\/+$/, "");
   return raw.endsWith("/api") ? raw : `${raw}/api`;
+}
+
+export function getApiBaseUrl(): string {
+  if (typeof window !== "undefined") {
+    return "/proxy-api";
+  }
+  return getBackendApiUrl();
 }
 
 export function getSocketBaseUrl(): string {
