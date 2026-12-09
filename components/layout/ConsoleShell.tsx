@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { useSupportChat } from "@/context/SupportChatContext";
-import { getApiBaseUrl } from "@/lib/api";
+import { getBackendApiUrl } from "@/lib/api";
 import { formatDateTime, getRoleLabel } from "@/lib/format";
 import {
   canManageFeatureFlags,
@@ -75,7 +75,7 @@ export function ConsoleShell({
     [threads]
   );
 
-  const apiBase = useMemo(() => getApiBaseUrl(), []);
+  const apiBase = useMemo(() => getBackendApiUrl(), []);
   const isLocalApi = apiBase.includes("localhost") || apiBase.includes("127.0.0.1");
 
   const navItems: NavItem[] = useMemo(() => {

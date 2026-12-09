@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
-import { ApiError, getApiBaseUrl } from "@/lib/api";
+import { ApiError, getBackendApiUrl } from "@/lib/api";
 import { IconLock, IconShieldCheck } from "@/components/ui/icons";
 
 export default function PlatformLoginPage() {
@@ -13,7 +13,7 @@ export default function PlatformLoginPage() {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const apiBase = getApiBaseUrl();
+  const apiBase = getBackendApiUrl();
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
